@@ -1,5 +1,5 @@
 # ─── Build stage: produce static/ artifacts ───────────────────────────────
-FROM debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4 AS bundle
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS bundle
 RUN apt-get update && \
     apt-get install -y --no-install-recommends curl ca-certificates && \
     rm -rf /var/lib/apt/lists/*
@@ -62,7 +62,7 @@ RUN mkdir -p static && \
 # Debian trixie, like the bundle stage. The pinned Playwright has trixie
 # (debian13, x64 and arm64) in the package lists --with-deps installs from
 # below; a Playwright without them cannot install Firefox's libraries here.
-FROM python:3.13-slim-trixie@sha256:ae14d4ce8771606477a81446e7ef429edd6762305fc50c84507c1041fa8285d1
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
