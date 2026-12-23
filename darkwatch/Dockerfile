@@ -62,7 +62,7 @@ RUN mkdir -p static && \
 # Debian trixie, like the bundle stage. The pinned Playwright has trixie
 # (debian13, x64 and arm64) in the package lists --with-deps installs from
 # below; a Playwright without them cannot install Firefox's libraries here.
-FROM python:3.13-slim-trixie@sha256:ae14d4ce8771606477a81446e7ef429edd6762305fc50c84507c1041fa8285d1
+FROM python:3.13-slim-trixie@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
